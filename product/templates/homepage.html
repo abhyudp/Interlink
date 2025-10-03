@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Welcome to Interlink</h1>
+    <h2>Please sign in to look at your projects.</h2>
+    <a class= link href="login/<str:username>"> Sign in</a>
+    <style>
+        .link {
+            font-size: 20px;
+            margin-left: 600px;
+            color: black;
+        }
+        h1 {
+            margin-left: 450px;
+        }
+        h2 {
+            margin-left: 400px;
+        }
+    </style>
+{% endblock %}

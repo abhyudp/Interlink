@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+    <head></head>
+        <title>Create a Project</title>
+    </head>
+    <h1>Create a Project</h1>
+    
+    <div class='new project'>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Create Project</button>
+        </form>
+    </div>
+
+    <a href="{% url 'projects'%}">View Your Projects</a>
+    
+    
+    
+    {% if new_project %}
+        <p>Project "{{ project.name }}" created successfully!</p>
+
+    {% else %}
+        <p>Failed to create project.</p>
+    {% endif %}
+
+{% endblock %}

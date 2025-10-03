@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<head>
+    
+    <h1 class="Heading">Your Projects</h1> 
+
+</head>
+
+
+<body>
+ <p>Welcome! Here are your projects:</p>
+</body>
+<style>   
+    .Heading {
+        margin-left: 600px;
+        margin-top: 20px;
+    }
+    p {
+        margin-top: 20px;
+        margin-left: 600px;
+        font-size: 20px;
+    }
+    .secondHeading {
+        margin-left: 550px;
+        margin-top: 20px;
+    }
+    .project-list {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin: 10px auto;
+        width: 50%;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+    }
+    .link {
+        font-size: 20px;
+        margin-left: 600px;
+        color: black;
+    }
+</style>
+
+{% for project in projects %}
+    <div class="project-list">
+        <h3>Project Name: {{ project.name }}</h3>
+      <p>Description: {{ project.description }}</p>
+    </div>
+{% empty %}
+    <h2 class="secondHeading">You have no projects.
+
+    {% endfor %}
+
+
+{% endblock %}

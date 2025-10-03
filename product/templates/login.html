@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content  %}
+    <h1>Login</h1>
+    <style>
+        h1 {
+            margin-left: 600px;
+        }   
+        button {
+            margin-top: 1px;
+            margin-right: 500px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4CAF50; 
+            color: white; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer;
+        } 
+    </style>
+    
+    
+    <form method="POST"> 
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>   
+    </form> 
+    {% if is_valid %}
+        <p>Welcome, {{ username }}!</p>
+        {% if appear %}
+            <a href="{% url 'projects' %}">Go to your projects.</a>
+        {% endif %}
+       
+
+    {% else %}
+        <p>Please log in.</p>
+    {% endif %}
+{% endblock %}
